@@ -148,11 +148,18 @@ Example: `/documents?q="foreign exchange risk reserve"&from_date=2026-10-01`
    (No. 30 refers to No. 26) into a table. I'd label them "refers to", not
    "amends", until the difference can be checked, because a wrong "amends" link
    is worse than none.
-3. **Automatic updates.** Check RBI's listing on a schedule, add new circulars,
+3. **Question answering with citations (RAG).** Split each current version into
+   chunks along its numbered paragraphs. Add vector search with pgvector next to
+   the existing keyword search, so exact terms like "FERR" still match. Every
+   answer cites the circular, its reference number and its version, and says
+   "not found in the sources" instead of guessing. I'd measure faithfulness and
+   whether each citation supports its claim before trusting it, because in legal
+   work a wrong answer with a citation is worse than no answer.
+4. **Automatic updates.** Check RBI's listing on a schedule, add new circulars,
    and re-fetch existing ones to detect changes.
-4. **A second issuer.** Add SEBI. The identity key already starts with the
+5. **A second issuer.** Add SEBI. The identity key already starts with the
    issuer.
-5. **Production basics.** Connection pooling, authentication and CI.
+6. **Production basics.** Connection pooling, authentication and CI.
 
 ## Project layout
 
