@@ -23,7 +23,10 @@ def page(name: str) -> str:
         ("RBI/2026-27/320 A.P. (DIR Series) Circular No. 30", "RBI:2026-27:320"),
         ("RBI/2026-27/325A.P. (DIR Series) Circular No. 31", "RBI:2026-27:325"),
         ("RBI/2026-2027/269 A.P. (DIR Series) Circular No. 22", "RBI:2026-27:269"),
-        ("RBI/FED/2026-27/298 A.P. (DIR Series) Circular. No 28", "RBI:FED:2026-27:298"),
+        (
+            "RBI/FED/2026-27/298 A.P. (DIR Series) Circular. No 28",
+            "RBI:FED:2026-27:298",
+        ),
     ],
 )
 def test_reference_formats_become_one_clean_key(header, key):
@@ -71,7 +74,9 @@ def test_footnote_marker_does_not_change_an_amount():
 # The hash must ignore the website and notice the law
 def test_hash_ignores_changes_outside_the_document():
     html = page("notification_13773")
-    changed = html.replace("294 kb", "301 kb").replace("</body>", "<p>New footer</p></body>")
+    changed = html.replace("294 kb", "301 kb").replace(
+        "</body>", "<p>New footer</p></body>"
+    )
     assert changed != html
     assert parse_document(changed).content_hash == parse_document(html).content_hash
 

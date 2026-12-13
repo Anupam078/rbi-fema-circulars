@@ -23,9 +23,9 @@ ISSUER = "Reserve Bank of India"
 # RBI/2026-27/320   RBI/2026-2027/269   RBI/FED/2026-27/298
 REFERENCE = re.compile(
     r"RBI/"
-    r"(?:(?P<dept>[A-Z]+)/)?"       # department code, only on some documents
-    r"(?P<start>\d{4})-"            # financial year starts: 2026
-    r"(?P<end>\d{4}|\d{2})/"        # financial year ends: 2027 or 27
+    r"(?:(?P<dept>[A-Z]+)/)?"  # department code, only on some documents
+    r"(?P<start>\d{4})-"  # financial year starts: 2026
+    r"(?P<end>\d{4}|\d{2})/"  # financial year ends: 2027 or 27
     r"(?P<serial>\d+)"
 )
 SERIES = re.compile(
@@ -80,7 +80,7 @@ def html_to_text(element) -> str:
     """Readable text, one line per paragraph or table row. Modifies element."""
     # 1. Line breaks in the HTML source mean nothing, so flatten them.
     for string in element.find_all(string=True):
-        if type(string) is NavigableString:     # skips HTML comments
+        if type(string) is NavigableString:  # skips HTML comments
             string.replace_with(re.sub(r"\s+", " ", string))
     # 2. Footnote markers: "USD 5<sup>4</sup>" must not become "USD 54".
     for sup in element.find_all("sup"):
@@ -160,8 +160,10 @@ def parse_document(html: bytes | str) -> ParsedDocument:
 def main(folder: str) -> None:
     for path in sorted(Path(folder).glob("*.html")):
         doc = parse_document(path.read_bytes())
-        print(f"{doc.identity_key:22} {doc.issue_date}  {doc.content_hash[:8]}  "
-              f"{len(doc.extracted_text):>6} chars  {doc.title[:60]}")
+        print(
+            f"{doc.identity_key:22} {doc.issue_date}  {doc.content_hash[:8]}  "
+            f"{len(doc.extracted_text):>6} chars  {doc.title[:60]}"
+        )
 
 
 if __name__ == "__main__":

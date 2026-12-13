@@ -1,6 +1,6 @@
 """Load the saved pages into PostgreSQL. Running it again adds no copies.
 
-    python -m app.load
+python -m app.load
 """
 
 import sys
@@ -63,7 +63,7 @@ def main() -> None:
 
     results = Counter()
     with connect() as conn:
-        conn.autocommit = True      # each save() commits its own transaction
+        conn.autocommit = True  # each save() commits its own transaction
         for name, row in manifest.items():
             try:
                 doc = parse_document((RAW_FOLDER / name).read_bytes())

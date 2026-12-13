@@ -56,7 +56,10 @@ def test_keyword_matches_other_word_forms(client):
 
 def test_date_filter_includes_both_ends(client):
     dates = {"from_date": "2026-09-01", "to_date": "2026-10-01"}
-    assert titles(client.get("/documents", params=dates)) == ["Circular 2", "Circular 1"]
+    assert titles(client.get("/documents", params=dates)) == [
+        "Circular 2",
+        "Circular 1",
+    ]
 
 
 def test_keyword_and_date_work_together(client):
@@ -66,7 +69,9 @@ def test_keyword_and_date_work_together(client):
 
 def test_search_ignores_replaced_text_but_history_keeps_it(client, conn):
     add(conn, 2, date(2026, 10, 1), "Limits on outward payments are removed")
-    assert titles(client.get("/documents", params={"q": "remittance"})) == ["Circular 3"]
+    assert titles(client.get("/documents", params={"q": "remittance"})) == [
+        "Circular 3"
+    ]
 
     found = client.get("/documents", params={"q": "payments"}).json()[0]
     assert found["version_number"] == 2
@@ -100,3 +105,9 @@ def test_bad_input_is_rejected(client, params):
 
 def test_unknown_document_is_404(client):
     assert client.get("/documents/999999").status_code == 404
+
+
+def test_home_opens_the_api_page(client):
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"

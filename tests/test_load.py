@@ -65,14 +65,16 @@ def test_same_document_at_another_url_is_not_a_new_document(conn):
 
 def test_new_circular_adds_one_row_to_each_table(conn):
     save(conn, DOC, URL, MONDAY)
-    assert save(conn, replace(DOC, identity_key="RBI:2026-27:330"), URL, MONDAY) == "new"
+    assert (
+        save(conn, replace(DOC, identity_key="RBI:2026-27:330"), URL, MONDAY) == "new"
+    )
     assert counts(conn) == (2, 2)
 
 
 def test_last_checked_only_moves_forward(conn):
     save(conn, DOC, URL, MONDAY)
     save(conn, DOC, URL, TUESDAY)
-    save(conn, DOC, URL, MONDAY)     # reloading an older file
+    save(conn, DOC, URL, MONDAY)  # reloading an older file
     assert conn.execute(
         "SELECT first_seen_at, last_checked_at FROM documents"
     ).fetchone() == (MONDAY, TUESDAY)

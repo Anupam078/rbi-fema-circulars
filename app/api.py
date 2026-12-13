@@ -11,12 +11,23 @@ from typing import Annotated
 
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.responses import RedirectResponse
 from psycopg.rows import dict_row
 from pydantic import BaseModel
 
 from app.db import connect
 
-app = FastAPI(title="FEMA document search")
+app = FastAPI(
+    title="FEMA document search",
+    description="Keyword search and date filters over RBI FEMA circulars, "
+    "with the full version history of each document.",
+)
+
+
+@app.get("/", include_in_schema=False)
+def home() -> RedirectResponse:
+    """Send visitors of the bare address to the interactive API page."""
+    return RedirectResponse("/docs")
 
 
 class DocumentSummary(BaseModel):
@@ -29,7 +40,7 @@ class DocumentSummary(BaseModel):
     source_url: str
     version_number: int
     source_updated_on: date | None
-    snippet: str | None     # matching passage; only filled in for keyword searches
+    snippet: str | None  # matching passage; only filled in for keyword searches
 
 
 class Version(BaseModel):
@@ -50,7 +61,7 @@ class DocumentDetail(BaseModel):
     source_url: str
     first_seen_at: datetime
     last_checked_at: datetime
-    versions: list[Version]     # newest first
+    versions: list[Version]  # newest first
 
 
 def get_connection() -> Iterator[psycopg.Connection]:

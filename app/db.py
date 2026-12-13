@@ -19,7 +19,7 @@ def connect() -> psycopg.Connection:
     load_dotenv()
     if not os.environ.get("PGDATABASE"):
         sys.exit("No database settings. Copy .env.example to .env and fill it in.")
-    return psycopg.connect()    # psycopg reads PGHOST, PGUSER and the rest itself
+    return psycopg.connect()  # psycopg reads PGHOST, PGUSER and the rest itself
 
 
 def create_tables(conn: psycopg.Connection) -> None:

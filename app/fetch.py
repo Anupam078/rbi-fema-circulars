@@ -19,7 +19,7 @@ from urllib.error import URLError
 CANDIDATES = Path("data/candidates.csv")
 RAW_FOLDER = Path("data/raw")
 MANIFEST = RAW_FOLDER / "manifest.csv"
-DELAY_SECONDS = 6       # RBI blocks clients that send requests quickly
+DELAY_SECONDS = 6  # RBI blocks clients that send requests quickly
 USER_AGENT = "fema-doc-manager/0.1"
 
 
@@ -56,7 +56,8 @@ def main(refresh: bool) -> None:
         urls = [row["url"] for row in csv.DictReader(file)]
     if not refresh:
         urls = [
-            url for url in urls
+            url
+            for url in urls
             if file_name(url) not in manifest
             or not (RAW_FOLDER / file_name(url)).exists()
         ]
