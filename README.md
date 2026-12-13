@@ -4,6 +4,21 @@ Collects 13 Reserve Bank of India (RBI) documents on foreign exchange (FEMA),
 stores them in PostgreSQL with a full version history, and serves them through a
 small search API. Running the ingestion again never creates copies.
 
+## The brief, point by point
+
+| The task asked for | How this project does it | Where |
+|---|---|---|
+| 10 to 20 circulars or notifications from an official source (RBI or SEBI, on cross-border remittances or FEMA) | 13 RBI documents on FEMA, downloaded from rbi.org.in: circulars No. 20 to 31 of 2026-27 and one Master Direction | `app/fetch.py`, `data/candidates.csv` |
+| Store them in PostgreSQL | Two tables: `documents` and `document_versions` | `sql/schema.sql` |
+| Metadata: source URL | `documents.source_url` | `sql/schema.sql` |
+| Metadata: issue date | `documents.issue_date`, read from the circular's header | `app/parser.py` |
+| Metadata: issuer | `documents.issuer` (Reserve Bank of India) | `app/parser.py` |
+| Metadata: version | `document_versions.version_number`, with the text's hash and download time | `app/load.py` |
+| Handle duplicates and re-runs without creating copies | One row per RBI reference number. A new version only when the text changes. `UNIQUE` constraints in the database. A second run reports `13 unchanged`. | `app/load.py`, [Re-runs add nothing](#re-runs-add-nothing) |
+| A small API to search by keyword | `GET /documents?q=remittance` | `app/api.py` |
+| Filter by date | `GET /documents?from_date=2026-10-01&to_date=2026-12-31` | `app/api.py` |
+| A short README: design choices and what's next | [Design choices](#design-choices) and [What I'd do next](#what-id-do-next) below | this file |
+
 ## Run it
 
 Needs Python 3.10+ and PostgreSQL (tested on Python 3.13 and PostgreSQL 18).
