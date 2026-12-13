@@ -1,0 +1,2 @@
+# Saved RBI pages are evidence: keep their bytes exactly as downloaded.
+data/raw/** -text
